@@ -8,19 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace flagEuEstablishmentMissing {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    currentPhaseId: {
-      displayName: 'CurrentPhaseId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -28,12 +40,6 @@ export namespace flagEuEstablishmentMissing {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityName: {
-      displayName: 'EntityName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,38 +53,32 @@ export namespace flagEuEstablishmentMissing {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    iso3166Code: {
-      displayName: 'Iso3166Code';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    nifNumber: {
-      displayName: 'NifNumber';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    nifVerified: {
-      displayName: 'NifVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    registeredAt: {
-      displayName: 'RegisteredAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    registryId: {
-      displayName: 'RegistryId';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,32 +98,32 @@ export namespace flagEuEstablishmentMissing {
   };
 
   /**
-   * Sets the euEstablishmentMissing flag on a registry record when EU establishment documentation is absent, triggering the flagship compliance issue.
+   * Record a verified crosswalk edge from ISO3166-PRT.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currentPhaseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityName: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly iso3166Code: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly nifNumber: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly nifVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly registryId: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace flagEuEstablishmentMissing {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the euEstablishmentMissing flag on a registry record when EU establishment documentation is absent, triggering the flagship compliance issue.
+     * Record a verified crosswalk edge from ISO3166-PRT.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: flagEuEstablishmentMissing.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<flagEuEstablishmentMissing.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Sets the euEstablishmentMissing flag on a registry record when EU establishment documentation is absent, triggering the flagship compliance issue.
+ * Record a verified crosswalk edge from ISO3166-PRT.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [currentPhaseId]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityName
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
- * @param {ActionParam.PrimitiveType<"string">} iso3166Code
- * @param {ActionParam.PrimitiveType<"string">} nifNumber
- * @param {ActionParam.PrimitiveType<"boolean">} [nifVerified]
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} registryId
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface flagEuEstablishmentMissing extends ActionDefinition<flagEuEstablishmentMissing.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'flagEuEstablishmentMissing';
-    description: 'Sets the euEstablishmentMissing flag on a registry record when EU establishment documentation is absent, triggering the flagship compliance issue.';
-    displayName: 'Flag EU Establishment Missing';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-PRT.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      MarketEntryRegistry: {
+      Iso3166PrtCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: flagEuEstablishmentMissing.ParamsDefinition;
-    rid: 'ri.action.flag-eu-establishment-missing';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'flag-eu-establishment-missing';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: flagEuEstablishmentMissing.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'flagEuEstablishmentMissing';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'flag-eu-establishment-missing';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const flagEuEstablishmentMissing: flagEuEstablishmentMissing = {
-  apiName: 'flagEuEstablishmentMissing',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'flag-eu-establishment-missing',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

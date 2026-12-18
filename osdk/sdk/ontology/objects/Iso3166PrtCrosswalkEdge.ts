@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryRegistry } from './MarketEntryRegistry.js';
-import type { StatuteRecord } from './StatuteRecord.js';
+import type { Iso3166PrtConceptNode } from './Iso3166PrtConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceGovernor {
+export namespace Iso3166PrtCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'governorName'
-    | 'governorVersion'
-    | 'iso3166Code'
-    | 'isOperational'
-    | 'lastSyncAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly overseenRegistries: MarketEntryRegistry.ObjectSet;
-    readonly validatedStatutes: StatuteRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166PrtConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -64,39 +82,33 @@ export namespace ComplianceGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly governorVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'TargetConceptCode'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastSyncAt'
-     */
-    readonly lastSyncAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace ComplianceGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceGovernor, ComplianceGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166PrtCrosswalkEdge, Iso3166PrtCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernor.Props = keyof ComplianceGovernor.Props,
-  > = $Osdk.Instance<ComplianceGovernor, OPTIONS, K>;
+    K extends keyof Iso3166PrtCrosswalkEdge.Props = keyof Iso3166PrtCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166PrtCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernor.Props = keyof ComplianceGovernor.Props,
+    K extends keyof Iso3166PrtCrosswalkEdge.Props = keyof Iso3166PrtCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceGovernor extends $ObjectTypeDefinition {
+export interface Iso3166PrtCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Iso3166PrtCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceGovernor.ObjectSet;
-    props: ComplianceGovernor.Props;
-    linksType: ComplianceGovernor.Links;
-    strictProps: ComplianceGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'ComplianceGovernor';
-    description: 'The governance entity that orchestrates market-entry compliance checks, phase transitions, and statute validation for a given jurisdiction.';
-    displayName: 'Compliance Governor';
+    objectSet: Iso3166PrtCrosswalkEdge.ObjectSet;
+    props: Iso3166PrtCrosswalkEdge.Props;
+    linksType: Iso3166PrtCrosswalkEdge.Links;
+    strictProps: Iso3166PrtCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166PrtCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-PRT concepts to external registries.';
+    displayName: 'ISO3166-PRT Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,42 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      overseenRegistries: $ObjectMetadata.Link<MarketEntryRegistry, true>;
-      validatedStatutes: $ObjectMetadata.Link<StatuteRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166PrtConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +217,33 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorName'
+       *   display name: 'OntologyVerificationState'
        */
-      governorName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      governorVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'TargetConceptCode'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'TargetSchemeCode'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastSyncAt'
-       */
-      lastSyncAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceGovernor';
+    rid: 'ri.Iso3166PrtCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceGovernor = {
+export const Iso3166PrtCrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceGovernor',
+  apiName: 'Iso3166PrtCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceGovernor',
+    rid: 'ri.Iso3166PrtCrosswalkEdge',
   },
-} satisfies ComplianceGovernor & { internalDoNotUseMetadata: { rid: string } } as ComplianceGovernor;
+} satisfies Iso3166PrtCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166PrtCrosswalkEdge;
